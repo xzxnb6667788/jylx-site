@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jylx · 住在你手机里的桌宠助手</title>
+<meta name="description" content="Jylx 是一款安卓桌面宠物与手机助手：会聊天、会动手、会画画、会做 3D，还能陪你唠嗑。">
+<style>
+:root{
+  --ink:#141414; --sub:#5F5F5F; --faint:#9B9B9B;
+  --line:#ECEAE6; --line2:#F4F2EE; --wash:#FBFAF7;
+  --gold:#A98B52; --gold2:#D2B57C; --blue:#4C7DF0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","MiSans","HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* 顶部导航 */
+nav{position:fixed;left:0;right:0;top:0;z-index:50;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:10px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:.05em}
+.mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;border:1px solid #E7DFCE;
+  color:#B8934B;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:18px;background:#fff}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;padding:3px;
+  border:1px solid #EFEDE8;border-radius:999px;background:#fff}
+.nav-links a{padding:6px 12px;border-radius:999px;font-size:13px;color:#5C5C5C;font-weight:600;white-space:nowrap;transition:.18s}
+.nav-links a:hover{background:var(--wash);color:var(--ink)}
+.nav-links a.on{background:#141414;color:#fff}
+.nav-dl{padding:8px 16px;border-radius:999px;background:#141414;color:#fff;font-size:13px;font-weight:700}
+@media(max-width:860px){
+  .nav-links{order:3;width:100%;margin:0;overflow-x:auto;justify-content:flex-start;border-radius:12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-dl{margin-left:auto}
+}
+.eyebrow{font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:700}
+h2{font-size:clamp(22px,3.6vw,30px);margin:8px 0 6px;letter-spacing:.01em}
+.orn{display:inline-block;width:28px;height:1px;background:linear-gradient(90deg,var(--gold2),transparent);
+  vertical-align:middle;margin-left:10px}
+.lead{color:var(--sub);max-width:680px;margin:0}
+section{padding:70px 0;border-top:1px solid var(--line2)}
+section:first-of-type{border-top:0}
+.rv{opacity:0;transform:translateY(14px);transition:.65s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+/* Hero */
+.hero{padding:120px 0 14px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--gold);
+  border:1px solid #EFE6D3;padding:4px 12px;border-radius:999px;background:#fff}
+h1.big{font-size:clamp(56px,12vw,106px);line-height:1;margin:14px 0 4px;letter-spacing:-.02em;font-weight:800}
+h1.big span{color:var(--gold)}
+.hero .sub{font-size:clamp(17px,2.4vw,23px);font-weight:700;color:#1F1F1F}
+.hero .desc{color:var(--sub);margin:12px 0 20px;max-width:520px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;
+  font-weight:700;font-size:14.5px;border:1px solid transparent;transition:.2s}
+.btn-main{background:#141414;color:#fff;box-shadow:0 8px 20px rgba(20,20,20,.16)}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(20,20,20,.22)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#DCD4C4}
+.quicknav{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--faint)}
+.quicknav a{color:#4A4A4A;border-bottom:1px solid #E7DFCE;padding-bottom:1px}
+.quicknav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--faint)}
+.phone{width:min(300px,86vw);margin:0 auto;aspect-ratio:9/19.2;border-radius:40px;padding:10px;
+  background:#fff;border:1px solid #E9E6DF;box-shadow:0 24px 50px rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.04)}
+.screen{position:relative;height:100%;border-radius:31px;overflow:hidden;display:flex;flex-direction:column;
+  background:#F8FAFD;padding:16px 13px 10px}
+.notch{position:absolute;left:50%;transform:translateX(-50%);top:7px;width:70px;height:15px;border-radius:999px;background:#1A1A1A}
+.status{display:flex;justify-content:space-between;font-size:10px;color:#7C8798;margin-top:4px}
+.chat{flex:1;margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.bub{max-width:88%;padding:9px 11px;border-radius:15px;font-size:11.5px;line-height:1.55}
+.bub.me{align-self:flex-end;background:#BCD4FA;color:#fff;border-bottom-right-radius:5px}
+.bub.ai{align-self:flex-start;background:#fff;border:1px solid #E7EEF9;color:#1F2430;border-bottom-left-radius:5px}
+.bub.ai b{color:#4C7DF0}
+.act{align-self:flex-start;font-size:10px;color:#6B7B93;background:#F1F6FF;border:1px solid #E0EBFD;padding:3px 9px;border-radius:999px}
+.dock{margin-top:8px;display:flex;justify-content:space-between;padding:7px 4px;border-radius:15px;
+  background:#fff;border:1px solid #E7EEF9;font-size:8.5px;color:#9AA9BC}
+.dock span{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
+.dock span.on{color:#141414;font-weight:700}
+.dock b{width:3px;height:3px;border-radius:50%;background:#141414;display:inline-block}
+.slime{position:absolute;right:12px;bottom:90px;width:56px;height:50px;border-radius:19px 19px 17px 17px;
+  background:radial-gradient(circle at 35% 25%,#A9DBFF,#4A9FF5 55%,#2F76D8);
+  box-shadow:0 8px 18px rgba(70,140,255,.25);animation:blob 3.4s ease-in-out infinite;z-index:3}
+.slime:before,.slime:after{content:"";position:absolute;top:17px;width:7px;height:9px;border-radius:50%;background:#0C2A55}
+.slime:before{left:13px}.slime:after{right:13px}
+.slime i{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:10px;height:4px;border-radius:0 0 7px 7px;background:#0C2A55;opacity:.7}
+@keyframes blob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03,.97)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:38px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:23px;font-weight:800}
+.stat span{font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:.2s}
+.card:hover{border-color:#DCD4C4;box-shadow:0 12px 28px rgba(0,0,0,.05)}
+.card .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px;
+  background:var(--wash);border:1px solid var(--line2)}
+.card h3{margin:12px 0 4px;font-size:15.5px}
+.card p{margin:0;color:var(--sub);font-size:13px}
+.card .tag{float:right;font-size:10px;color:var(--gold);border:1px solid #EFE6D3;border-radius:999px;padding:1px 8px;background:#fff}
+.card ul{margin:10px 0 0;padding:0;list-style:none}
+.card ul li{position:relative;padding-left:13px;font-size:12.5px;color:var(--sub);margin-top:5px}
+.card ul li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--gold2)}
+.card .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.card .pills i{font-style:normal;font-size:10.5px;color:var(--gold);border:1px solid #EFE6D3;background:var(--wash);border-radius:999px;padding:2px 8px}
+.char{display:grid;grid-template-columns:.92fr 1.08fr;gap:14px;margin-top:22px}
+.big-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:center}
+.av{flex:0 0 auto;width:84px;height:74px;border-radius:22px 22px 19px 19px;position:relative;
+  background:radial-gradient(circle at 35% 25%,#A9DBFF,#4A9FF5 55%,#2F76D8);box-shadow:0 10px 22px rgba(70,140,255,.22)}
+.av:before,.av:after{content:"";position:absolute;top:25px;width:10px;height:13px;border-radius:50%;background:#0C2A55}
+.av:before{left:23px}.av:after{right:23px}
+.av i{position:absolute;top:41px;left:50%;transform:translateX(-50%);width:14px;height:5px;border-radius:0 0 8px 8px;background:#0C2A55;opacity:.7}
+.big-card h3{margin:0 0 3px;font-size:17px}
+.big-card p{margin:0;color:var(--sub);font-size:13px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.mini b{display:block;font-size:13.5px;margin-bottom:2px}
+.mini p{margin:0;color:var(--sub);font-size:12.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tool{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.tool b{color:var(--ink);font-weight:700}
+.screens{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.scr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.scr h4{margin:0 0 5px;font-size:13.5px}
+.scr p{margin:0;color:var(--sub);font-size:12px}
+.scr .bar{height:6px;border-radius:999px;background:var(--wash);margin:6px 0;border:1px solid var(--line2)}
+.scr .w60{width:60%}.scr .w80{width:80%}.scr .w40{width:40%}
+.dl{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;
+  display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dl h3{margin:0 0 4px;font-size:20px}
+.dl p{margin:0;color:var(--sub);font-size:13px;max-width:560px}
+.dl .ver{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.log{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.log div{padding:11px 0;border-bottom:1px solid var(--line2);font-size:13px;color:var(--sub)}
+.log div:last-child{border-bottom:0}
+.log b{color:var(--ink)}
+.faq{margin-top:16px;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px}
+details summary{padding:13px 0;cursor:pointer;font-weight:600;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p{margin:0 0 13px;color:var(--sub);font-size:13px}
+footer{padding:32px 0 40px;color:var(--faint);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+.totop{display:inline-block;margin-top:8px;color:#4A4A4A;border-bottom:1px solid #E7DFCE}
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .grid{grid-template-columns:1fr 1fr}
+  .char{grid-template-columns:1fr}
+  .screens{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .hero{padding-top:108px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top"><span class="mark">J</span>Jylx</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">功能特点</a>
+      <a href="#character">角色</a>
+      <a href="#tools">工具清单</a>
+      <a href="#screens">应用界面</a>
+      <a href="#download">下载安装</a>
+      <a href="#faq">常见问答</a>
+    </div>
+    <a class="nav-dl" href="https://github.com/xzxnb6667788/jylx-site/releases/latest/download/Jylx.apk" download>↓ 下载 APK</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">v5.20 · 安卓桌面伙伴</span>
+      <h1 class="big">Jyl<span>x</span></h1>
+      <div class="sub">住在你手机里的桌宠助手</div>
+      <p class="desc">会聊天、会动手：替你点屏幕、发微信、查资料、画图、做 3D；它记得你说过的话，也能换性格、换立绘、换动作。数据全留在你自己手机里。</p>
+      <div class="btns">
+        <a class="btn btn-main" href="https://github.com/xzxnb6667788/jylx-site/releases/latest/download/Jylx.apk" download>下载 Jylx.apk</a>
+        <a class="btn btn-ghost" href="#features">看看它能做什么</a>
+      </div>
+      <div class="quicknav">
+        <span>快速看：</span>
+        <a href="#features">功能特点</a>·
+        <a href="#character">角色</a>·
+        <a href="#tools">工具清单</a>·
+        <a href="#screens">应用界面</a>·
+        <a href="#download">下载安装</a>·
+        <a href="#faq">常见问答</a>
+      </div>
+      <div class="meta"><span>Android 8.0+</span><span>5.20</span><span>本地运行</span><span>支持 Shizuku</span></div>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="notch"></div>
+        <div class="status"><span>15:58</span><span>5G · 42%</span></div>
+        <div class="chat">
+          <div class="bub ai"><b>团子</b> 嘿嘿，今天想让我干点什么？</div>
+          <div class="bub me">帮我做一个 3D 别墅模型，1800KB 左右</div>
+          <div class="act">▸ 动手 2 步 · build3d</div>
+          <div class="bub ai"><b>团子</b> 好了，文件已经发给你：villa.obj，点「打开 3D」就能转着看。</div>
+        </div>
+        <div class="slime"><i></i></div>
+        <div class="dock">
+          <span class="on"><b></b>聊天</span><span>✦<br>发现</span><span>▣<br>相册</span><span>◇<br>记忆</span><span>✎<br>指令</span><span>≡<br>日志</span><span>▤<br>工作</span><span>⚙<br>设置</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="stat rv"><b>36</b><span>内置动作</span></div>
+    <div class="stat rv"><b>300</b><span>动作帧</span></div>
+    <div class="stat rv"><b>30+</b><span>工具</span></div>
+    <div class="stat rv"><b>14</b><span>在线音色</span></div>
+  </div>
+</header>
+<section id="features">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">FEATURES</div>
+      <h2>它能做什么 <span class="orn"></span></h2>
+      <p class="lead">不只是陪聊——它是一套装在手机里的桌面助手，会动手也能记事。</p>
+    </div>
+    <div class="grid">
+      <div class="card rv"><span class="tag">流式</span><div class="ic">💬</div><h3>会聊天</h3>
+        <p>流式回复、思考过程可展开、自动起标题、多段对话按角色分开。</p>
+        <ul><li>1M 上限自动压缩 / 手动压缩</li><li>气泡长按：复制、引用、重生成、多选删除</li><li>用量、速度、上下文一眼可见</li><li>按角色分对话，各聊各的</li></ul>
+        <div class="pills"><i>流式</i><i>思考</i><i>摘要</i><i>多对话</i></div></div>
+      <div class="card rv"><span class="tag">Shizuku</span><div class="ic">🛠️</div><h3>会动手</h3>
+        <p>打开应用、点屏幕、打字、应用内搜索、给微信联系人发消息。</p>
+        <ul><li>读屏 / 点控件 / 搜应用内</li><li>微信：开→搜人→进聊天→打字→发送</li><li>危险动作先确认一次，准了整轮做完</li><li>缺权限会点名说清楚</li></ul>
+        <div class="pills"><i>Shizuku</i><i>无障碍</i><i>确认</i><i>微信</i></div></div>
+      <div class="card rv"><span class="tag">生图</span><div class="ic">🎨</div><h3>会画画</h3>
+        <p>文生图、图生图，一次可多张；也能看你的截图和聊天里发的图。</p>
+        <ul><li>高质量通道，生完自动存相册</li><li>图生图：照着参考改，可指定部位</li><li>失败自动换通道重试</li><li>DeepSeek 也能直接看图</li></ul>
+        <div class="pills"><i>文生图</i><i>图生图</i><i>看图</i></div></div>
+      <div class="card rv"><span class="tag">新</span><div class="ic">🧊</div><h3>会做 3D</h3>
+        <p>一句话生成椅子、别墅等模型，按你要求的大小出 OBJ 或网页版。</p>
+        <ul><li>零件清单 → 本地铺网格 → 细分到 KB/MB</li><li>box / cyl / cone / sphere 拼零件</li><li>.obj 点「打开 3D」看，自动分色</li><li>three.js 网页版可直接旋转缩放</li></ul>
+        <div class="pills"><i>OBJ</i><i>three.js</i><i>查看器</i></div></div>
+      <div class="card rv"><span class="tag">自动</span><div class="ic">🧠</div><h3>长期记忆</h3>
+        <p>事实、摘要、记忆本三条线；聊完自动抽事实，每天自动总结。</p>
+        <ul><li>可压缩、可撤销、可搜索</li><li>记忆页可手动增删改</li><li>清屏可选「连记忆一起清」</li><li>旧角色记忆自动过滤</li></ul>
+        <div class="pills"><i>事实</i><i>摘要</i><i>记忆本</i></div></div>
+      <div class="card rv"><span class="tag">抠图</span><div class="ic">🎭</div><h3>角色自定义</h3>
+        <p>上传立绘自动抠图，一键生成一套动作；还能做自己的动作。</p>
+        <ul><li>相册选图 → 智能抠图 → 512 对齐</li><li>一键生成 14 个动作，或免费本地形变</li><li>自定义动作：名字 / 描述 / 帧数</li><li>预览确认才保存，不满意可还原</li></ul>
+        <div class="pills"><i>抠图</i><i>14 动作</i><i>自定义</i></div></div>
+      <div class="card rv"><span class="tag">出门</span><div class="ic">🌐</div><h3>情报觅食</h3>
+        <p>B站、X、YouTube、红迪、快手，按作息自己出门，带回评分与评语。</p>
+        <ul><li>按时自动出门 / 手动「去逛逛」</li><li>评分、评语、封面、去重</li><li>收藏 / 多选删除 / 发给它聊</li><li>支持快手评论</li></ul>
+        <div class="pills"><i>B站</i><i>X</i><i>YouTube</i><i>红迪</i></div></div>
+      <div class="card rv"><span class="tag">在线</span><div class="ic">🎙️</div><h3>语音</h3>
+        <p>点一下说话，在线识别；十几种朗读音色，它也会念给你听。</p>
+        <ul><li>说完自动填进输入框</li><li>14 种在线音色，可调音调语速</li><li>安静时主动开口、看屏幕、读通知</li><li>支持系统朗读兜底</li></ul>
+        <div class="pills"><i>识别</i><i>音色</i><i>主动</i></div></div>
+      <div class="card rv"><span class="tag">文件</span><div class="ic">📂</div><h3>工作区</h3>
+        <p>笔记、脚本、任务、下载、临时——它写的文件都在这。</p>
+        <ul><li>内置浏览 / 预览 / 改名 / 删除</li><li>搜索文件名、清空临时</li><li>给它发文件自动存到 downloads</li><li>可读 .obj/.txt/.json 等文本</li></ul>
+        <div class="pills"><i>笔记</i><i>脚本</i><i>下载</i></div></div>
+      <div class="card rv"><span class="tag">账本</span><div class="ic">📊</div><h3>花费账本</h3>
+        <p>每一次模型调用都按 token 记账，钱花哪了一目了然。</p>
+        <ul><li>今天 / 本月 / 笔数统计</li><li>今日预算进度条，超了会提醒</li><li>按去处分类 + 明细</li><li>查余额（DeepSeek/OpenRouter 等）</li></ul>
+        <div class="pills"><i>预算</i><i>明细</i><i>余额</i></div></div>
+      <div class="card rv"><span class="tag">稳</span><div class="ic">🔄</div><h3>不打断</h3>
+        <p>任务在跑时切页面、切后台、退到桌面，都不打断。</p>
+        <ul><li>切回聊天页会接着显示流式文字</li><li>进度卡按最后一步重建</li><li>任务中按返回/✕ 只退到后台</li><li>思考过程切页后不丢</li></ul>
+        <div class="pills"><i>后台</i><i>进度卡</i><i>续上</i></div></div>
+      <div class="card rv"><span class="tag">外观</span><div class="ic">🎛️</div><h3>能折腾</h3>
+        <p>换主题、字号、透明、自定义背景图；整包导出 / 恢复。</p>
+        <ul><li>12 套配色，主页内页一起变</li><li>自定义背景图 + 背景缓存</li><li>整包导出 zip、从 zip 恢复</li><li>悬浮窗透明、立绘大小可调</li></ul>
+        <div class="pills"><i>主题</i><i>背景</i><i>备份</i><i>透明</i></div></div>
+    </div>
+  </div>
+</section>
+<section id="character">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">CHARACTERS</div><h2>角色 <span class="orn"></span></h2>
+      <p class="lead">默认的「团子」是一只蓝色小史莱姆；你也可以自己做一只。</p></div>
+    <div class="char">
+      <div class="big-card rv">
+        <div class="av"><i></i></div>
+        <div><h3>团子 · 内置史莱姆</h3>
+        <p>半透明、果冻质感，身上冒着小泡泡。36 个动作、300 帧，开箱就能玩。</p></div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini rv"><b>上传立绘</b><p>相册选图 → 自动抠成透明底 → 512 对齐。</p></div>
+        <div class="mini rv"><b>生成动作</b><p>免费本地形变；配生图 Key 可生成真姿势。</p></div>
+        <div class="mini rv"><b>自定义动作</b><p>填名字、描述、帧数（2-4），生成后预览再保存。</p></div>
+        <div class="mini rv"><b>人设</b><p>身份、自称、称呼、详细信息直接进聊天提示词。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">TOOLS</div><h2>它的工具 <span class="orn"></span></h2>
+      <p class="lead">模型只负责想，真动手靠这些；要批准的先问一句，准了整轮做完。</p></div>
+    <div class="tools rv">
+      <span class="tool"><b>look_screen</b> 看屏幕</span>
+      <span class="tool"><b>open_app</b> 打开应用</span>
+      <span class="tool"><b>tap_text</b> 点屏幕上的字</span>
+      <span class="tool"><b>search_in_app</b> 应用内搜</span>
+      <span class="tool"><b>send_wechat</b> 微信发消息</span>
+      <span class="tool"><b>web_search</b> 搜网页</span>
+      <span class="tool"><b>search_site</b> 去 B站/油管搜</span>
+      <span class="tool"><b>draw_image</b> 画图</span>
+      <span class="tool"><b>build3d</b> 做 3D</span>
+      <span class="tool"><b>send_file</b> 发文件</span>
+      <span class="tool"><b>read/write_file</b> 读写文件</span>
+      <span class="tool"><b>run_sh</b> 跑命令</span>
+      <span class="tool"><b>clipboard</b> 剪贴板</span>
+      <span class="tool"><b>screen_ocr</b> 读字</span>
+      <span class="tool"><b>volume / brightness</b> 音量亮度</span>
+      <span class="tool"><b>set_alarm</b> 闹钟</span>
+      <span class="tool"><b>open_url</b> 开链接</span>
+      <span class="tool"><b>device_info</b> 手机状态</span>
+      <span class="tool"><b>zip / unzip</b> 压缩解压</span>
+      <span class="tool"><b>flashlight</b> 手电筒</span>
+      <span class="tool"><b>timer</b> 计时器</span>
+      <span class="tool"><b>calendar_add</b> 进日历</span>
+      <span class="tool"><b>take_screenshot</b> 截屏</span>
+      <span class="tool"><b>media</b> 音乐控制</span>
+      <span class="tool"><b>speak</b> 朗读</span>
+      <span class="tool"><b>open_settings</b> 设置页</span>
+      <span class="tool"><b>find_file</b> 找文件</span>
+      <span class="tool"><b>file_delete</b> 删文件</span>
+      <span class="tool"><b>ask_user</b> 问你</span>
+      <span class="tool"><b>remember</b> 记一条</span>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">SCREENS</div><h2>应用界面 <span class="orn"></span></h2>
+      <p class="lead">底下八格，一屏一件事；主页是它的立绘，第二屏是今天的数据与对话。</p></div>
+    <div class="screens">
+      <div class="scr rv"><h4>聊 天</h4><p>流式回复、动手卡片、文件卡片、打开 3D。</p><div class="bar w80"></div><div class="bar w60"></div><div class="bar w40"></div></div>
+      <div class="scr rv"><h4>发 现</h4><p>它捞回来的视频，带评分、评语、封面。</p><div class="bar w60"></div><div class="bar w80"></div><div class="bar w40"></div></div>
+      <div class="scr rv"><h4>相 册</h4><p>画过的图、做过的视频，点开能存能删。</p><div class="bar w40"></div><div class="bar w60"></div><div class="bar w80"></div></div>
+      <div class="scr rv"><h4>记 忆</h4><p>事实 / 摘要 / 用量，能压能翻能删。</p><div class="bar w80"></div><div class="bar w40"></div><div class="bar w60"></div></div>
+      <div class="scr rv"><h4>指 令</h4><p>一句原话一个动作，点一下就执行。</p><div class="bar w60"></div><div class="bar w40"></div><div class="bar w80"></div></div>
+      <div class="scr rv"><h4>日 志</h4><p>全部 / 任务 / 对话 / 错误 / 花费 / 足迹。</p><div class="bar w80"></div><div class="bar w60"></div><div class="bar w40"></div></div>
+      <div class="scr rv"><h4>工 作</h4><p>笔记、脚本、任务、下载、临时。</p><div class="bar w40"></div><div class="bar w80"></div><div class="bar w60"></div></div>
+      <div class="scr rv"><h4>设 置</h4><p>底色、文字、透明、声音、节奏、备份。</p><div class="bar w60"></div><div class="bar w80"></div><div class="bar w40"></div></div>
+    </div>
+  </div>
+</section>
+<section id="download">
+  <div class="wrap">
+    <div class="dl rv">
+      <div>
+        <div class="ver">VERSION 5.20 · ANDROID 8.0+</div>
+        <h3>下载 Jylx</h3>
+        <p>点右边按钮下载 APK。第一次打开按提示给权限（悬浮窗 / 无障碍 / Shizuku / 屏幕共享等）。所有数据都存在你自己的手机上。</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-main" href="https://github.com/xzxnb6667788/jylx-site/releases/latest/download/Jylx.apk" download>下载 Jylx.apk</a>
+        <a class="btn btn-ghost" href="#faq">先看问答</a>
+      </div>
+    </div>
+    <div class="log rv">
+      <div><b>v5.20</b> · 本次更新</div>
+      <div>· 发现页加「使用手册」，封面没有就取第一帧</div>
+      <div>· 聊天按角色分开、自动起标题、输入框跟随字号</div>
+      <div>· 全局自定义背景图（可清缓存）</div>
+      <div>· 自定义动作：自己填名字 / 描述 / 帧数，免费生成或 Key 生成</div>
+      <div>· 新增 10 个工具：剪贴板、屏幕 OCR、音量、亮度、闹钟、计时器、日历、截屏、找文件、删文件…</div>
+      <div>· 危险操作弹一次确认，准了整轮做完；切页 / 后台不打断任务</div>
+      <div>· 3D 生成改进：零件清单 → 本地铺网格 → 按 KB/MB 补大小；应用内直接看 3D</div>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap">
+    <div class="rv"><div class="eyebrow">FAQ</div><h2>常见问题 <span class="orn"></span></h2></div>
+    <div class="faq">
+      <details class="rv"><summary>要花钱吗？</summary><p>App 本身不收费。聊天、生图、生视频需要你自己填对应的 API Key，按服务商用量计费；应用里每笔花费都记在「日志 → 花费」，可以设每日预算。</p></details>
+      <details class="rv"><summary>要哪些权限？</summary><p>悬浮窗（桌宠要在桌面显示）、无障碍和 Shizuku（替你点屏幕 / 打字）、屏幕共享（看屏幕）、通知使用权（读通知）、相机/日历（手电筒和日历工具用）。缺哪个主页会标出来。</p></details>
+      <details class="rv"><summary>数据存哪？</summary><p>对话、记忆、相册、账本都在这台手机上。不上传云；只有调用模型 / 搜索 / 生图接口时会带着内容发请求。设置里还有「导出整包 / 从 zip 恢复」。</p></details>
+      <details class="rv"><summary>怎么装？</summary><p>下载 Jylx.apk，点开允许「安装未知来源应用」即可。如果提示签名不符，先把旧版卸了再装。</p></details>
+      <details class="rv"><summary>支持哪些机型？</summary><p>Android 8.0 及以上；点屏幕 / 发微信这类要 Shizuku 在运行。vivo / iQOO 需要给电池「允许后台高耗电」。</p></details>
+      <details class="rv"><summary>3D 模型怎么生成？</summary><p>说「做一个 3D 椅子，细节多，100 KB 左右」之类就行：它先给出零件清单，手机本地铺网格并按你要求的大小自动细分。发来的 .obj 点「打开 3D」直接在应用内旋转查看。</p></details>
+    </div>
+  </div>
+</section>
+<footer>
+  Jylx · 团子 · 混沌出品 ｜ 本页为单文件，下载链接与 Jylx.apk 同目录<br>
+  <a class="totop" href="#top">回到顶部 ↑</a>
+</footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#navLinks a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=scrollY+130, k=-1;
+    for(var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop<=y) k=i; }
+    links.forEach(function(a,i){ a.classList.toggle('on', i===k); });
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
